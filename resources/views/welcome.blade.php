@@ -141,29 +141,101 @@
         @keyframes sp{to{transform:rotate(360deg)}}
 
         /* ВИРТУАЛЬНЫЕ ТОЧКИ С ПЛАВНОЙ АНИМАЦИЕЙ */
-        .mini-map{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:200;
-            display:flex;flex-direction:column;gap:8px;align-items:center}
-        .mini-dot{
-            width:10px;height:10px;border-radius:50%;
-            background:rgba(255,255,255,.3);
-            border:1px solid rgba(255,255,255,.5);
-            transition:all .5s cubic-bezier(.25,.46,.45,.94);
-            cursor:pointer;
-        }
-        .mini-dot.active{
-            background:#fff;
-            transform:scale(1.5);
-            box-shadow:0 0 15px rgba(255,255,255,1);
-            border-color:#fff;
-        }
-        .mini-dot.near{
-            background:rgba(255,255,255,.6);
-            transform:scale(1.2);
-        }
-        .mini-dot.far{
-            background:rgba(255,255,255,.2);
-            width:7px;height:7px;
-        }
+        .mini-map{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:200;display:flex;flex-direction:column;gap:10px;align-items:center}
+
+.mini-dot{
+    width:10px;height:10px;border-radius:50%;
+    background:rgba(255,255,255,.3);
+    border:1px solid rgba(255,255,255,.4);
+    transition:all .4s cubic-bezier(.68,-.55,.265,1.55);
+    cursor:pointer;
+    position:relative;
+}
+
+.mini-dot::before{
+    content:'';
+    position:absolute;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    width:100%;height:100%;
+    border-radius:50%;
+    background:inherit;
+    opacity:0;
+    animation:dotRipple 2s ease-out infinite;
+}
+
+@keyframes dotRipple{
+    0%{transform:translate(-50%,-50%) scale(1);opacity:.6}
+    100%{transform:translate(-50%,-50%) scale(2.5);opacity:0}
+}
+
+.mini-dot.active{
+    background:#fff;
+    transform:scale(1.8);
+    box-shadow:0 0 20px rgba(255,255,255,1),0 0 40px rgba(255,255,255,.6);
+    border-color:#fff;
+    animation:activeGlow 2s ease-in-out infinite;
+}
+
+.mini-dot.active::before{
+    animation:activeRipple 1.5s ease-out infinite;
+}
+
+@keyframes activeGlow{
+    0%,100%{box-shadow:0 0 20px rgba(255,255,255,1),0 0 40px rgba(255,255,255,.6)}
+    50%{box-shadow:0 0 30px rgba(255,255,255,1),0 0 60px rgba(255,255,255,.8)}
+}
+
+@keyframes activeRipple{
+    0%{transform:translate(-50%,-50%) scale(1);opacity:.8}
+    100%{transform:translate(-50%,-50%) scale(3);opacity:0}
+}
+
+.mini-dot.near{
+    background:rgba(255,255,255,.7);
+    transform:scale(1.3);
+    animation:nearPulse 2s ease-in-out infinite;
+}
+
+.mini-dot.near::before{
+    animation:nearRipple 2.5s ease-out infinite;
+}
+
+@keyframes nearPulse{
+    0%,100%{transform:scale(1.3);opacity:.8}
+    50%{transform:scale(1.4);opacity:1}
+}
+
+@keyframes nearRipple{
+    0%{transform:translate(-50%,-50%) scale(1);opacity:.5}
+    100%{transform:translate(-50%,-50%) scale(2);opacity:0}
+}
+
+.mini-dot.far{
+    background:rgba(255,255,255,.25);
+    width:7px;height:7px;
+    animation:farPulse 3s ease-in-out infinite;
+}
+
+.mini-dot.far::before{
+    animation:farRipple 3.5s ease-out infinite;
+}
+
+@keyframes farPulse{
+    0%,100%{transform:scale(1);opacity:.5}
+    50%{transform:scale(1.1);opacity:.7}
+}
+
+@keyframes farRipple{
+    0%{transform:translate(-50%,-50%) scale(1);opacity:.3}
+    100%{transform:translate(-50%,-50%) scale(1.8);opacity:0}
+}
+
+.mini-dot:hover{
+    transform:scale(2);
+    background:rgba(255,255,255,.9);
+    box-shadow:0 0 15px rgba(255,255,255,.8);
+}
 
         .hint{position:fixed;bottom:18px;right:18px;z-index:150;font-size:.7rem;opacity:.7;text-shadow:0 1px 3px rgba(0,0,0,.6)}
         .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);z-index:400;
