@@ -1,6 +1,6 @@
 @php
     $from = ['#ff6b9d', '#f7b267', '#ff9a9e', '#a18cd1', '#667eea'];
-    $to   = ['#355c7d', '#f27059', '#f6d5f7', '#fbc2eb', '#f093fb'];
+    $to   = ['#355c7d', '#f27059', '#f6d5f7', '#fad0c4', '#f093fb'];
 @endphp
 <!DOCTYPE html>
 <html lang="ru">
@@ -19,22 +19,18 @@
         body{font-family:'Inter',sans-serif;background:#000;color:#fff}
         .gta{font-family:'Bebas Neue','Oswald',sans-serif;letter-spacing:2px}
 
-        /* SNAP — ровно 1 карточка за скролл */
         .feed-container{height:100vh;height:100svh;overflow-y:scroll;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
         .feed-container::-webkit-scrollbar{display:none}
-        .card{height:100vh;height:100svh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:flex;align-items:center;justify-content:center;padding:3rem 2rem;overflow:hidden}
+        .card{height:100vh;height:100svh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:flex;align-items:center;justify-content:center;padding:3.5rem 2rem 3rem;overflow:hidden}
 
-        /* GTA-градиенты как в оригинале */
         .gta-gradient-1{background:linear-gradient(160deg,#ff6b9d 0%,#c06c84 45%,#355c7d 100%)}
         .gta-gradient-2{background:linear-gradient(160deg,#f7b267 0%,#f79d65 45%,#f27059 100%)}
         .gta-gradient-3{background:linear-gradient(160deg,#ff9a9e 0%,#fecfef 50%,#f6d5f7 100%)}
         .gta-gradient-4{background:linear-gradient(160deg,#a18cd1 0%,#fbc2eb 50%,#fad0c4 100%)}
         .gta-gradient-5{background:linear-gradient(160deg,#667eea 0%,#764ba2 50%,#f093fb 100%)}
 
-        /* Волны сверху */
         .top-waves{position:absolute;left:0;right:0;top:-1px;height:200px;z-index:6;pointer-events:none}
         .top-waves svg{position:absolute;top:0;left:0;width:200%;height:100%;display:block}
-        /* Волны снизу */
         .waves{position:absolute;left:0;right:0;bottom:-1px;height:450px;z-index:6;pointer-events:none}
         .waves svg{position:absolute;bottom:0;left:0;width:200%;height:100%;display:block}
         .wave-layer{animation:waveFlow linear infinite}
@@ -46,49 +42,48 @@
         .wave-6{animation-duration:28s;opacity:.2;filter:blur(20px)}
         @keyframes waveFlow{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
-        /* Контент */
         .card-content{max-width:900px;width:100%;z-index:10;opacity:0;transform:translateY(80px) scale(.92);transition:opacity .8s cubic-bezier(.25,.46,.45,.94),transform .8s cubic-bezier(.25,.46,.45,.94);max-height:calc(100vh - 6rem);overflow-y:auto;scrollbar-width:none}
         .card-content::-webkit-scrollbar{display:none}
         .card.in-view .card-content{opacity:1;transform:none}
 
-        /* Картинка сверху — НЕ обрезается */
-        .card-image-top{width:fit-content;max-width:100%;margin:0 auto 1.5rem;border-radius:16px;overflow:hidden;border:2px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+        .card-image-top{width:fit-content;max-width:100%;margin:0 auto 1.5rem;border-radius:16px;overflow:hidden;border:2px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);box-shadow:0 8px 24px rgba(0,0,0,.25)}
         .card-image-top img{display:block;max-height:240px;max-width:min(100%,540px);width:auto;height:auto;object-fit:contain}
 
-        .source-badge{background:rgba(0,0,0,.5);backdrop-filter:blur(12px);border:2px solid rgba(255,255,255,.6);font-family:'Bebas Neue','Oswald',sans-serif;letter-spacing:2px;text-transform:uppercase;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.8);box-shadow:0 4px 12px rgba(0,0,0,.4)}
-        .trending-badge{background:rgba(255,0,110,.7);backdrop-filter:blur(12px);border:2px solid rgba(255,255,255,.8);font-family:'Bebas Neue','Oswald',sans-serif;letter-spacing:2px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.8);box-shadow:0 0 20px rgba(255,0,110,.8);animation:pulse 2.2s infinite}
+        /* МЯГКИЕ тени — без «грязного» свечения */
+        .source-badge{background:rgba(15,10,30,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.3);font-family:"Bebas Neue","Oswald",sans-serif;letter-spacing:2px;text-transform:uppercase;color:#fff;text-shadow:none;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+        .trending-badge{background:rgba(180,0,80,.85);backdrop-filter:blur(12px);border:2px solid rgba(255,255,255,.8);font-family:"Bebas Neue","Oswald",sans-serif;letter-spacing:2px;color:#fff;text-shadow:none;box-shadow:0 0 20px rgba(255,0,110,.8);animation:pulse 2.2s infinite}
         @keyframes pulse{0%,100%{box-shadow:0 0 20px rgba(255,0,110,.8)}50%{box-shadow:0 0 40px rgba(255,0,110,1)}}
 
-        .title-text{font-family:'Bebas Neue','Oswald',sans-serif;font-size:clamp(1.8rem,4.5vw,3rem);line-height:1.1;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.8),0 1px 2px rgba(0,0,0,.95);letter-spacing:2px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:1rem}
+        .title-text{font-family:"Bebas Neue","Oswald",sans-serif;font-size:clamp(1.8rem,4.5vw,3rem);line-height:1.1;color:#fff;text-shadow:none;letter-spacing:2px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:1rem;background:rgba(15,10,30,.5);padding:.4rem .8rem;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 
-        .ai-summary-box{background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35);box-shadow:none}
-        .ai-summary-label{font-family:'Bebas Neue','Oswald',sans-serif;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.8);letter-spacing:2px}
-        .ai-summary-text{font-family:'Inter',sans-serif;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.95),0 1px 2px rgba(0,0,0,.95);font-size:1rem;line-height:1.6}
+        .ai-summary-box{background:rgba(15,10,30,.68);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.25);box-shadow:0 10px 35px rgba(0,0,0,.35)}
+        .ai-summary-label{font-family:"Bebas Neue","Oswald",sans-serif;color:rgba(255,255,255,.9);text-shadow:none;letter-spacing:2px}
+        .ai-summary-text{font-family:"Inter",sans-serif;color:#fff;text-shadow:none;font-size:1rem;line-height:1.6}
 
-        .action-button{background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border:2px solid rgba(255,255,255,1);font-family:'Bebas Neue','Oswald',sans-serif;letter-spacing:4px;transition:all .3s ease;box-shadow:0 4px 20px rgba(0,0,0,.5);color:#000}
-        .action-button:hover{background:#fff;transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,.7)}
+        .action-button{background:rgba(15,10,30,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.35);font-family:"Bebas Neue","Oswald",sans-serif;letter-spacing:4px;transition:all .3s ease;box-shadow:0 4px 20px rgba(0,0,0,.35);color:#fff;text-shadow:none}
+        .action-button:hover{background:rgba(15,10,30,.8);transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,.5)}
 
-        .act{font-size:.72rem;padding:.4rem .8rem;border-radius:999px;cursor:pointer;color:#fff;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(8px);text-shadow:0 1px 4px rgba(0,0,0,.8);transition:.2s}
-        .act:hover{background:rgba(0,0,0,.7)}
+        .act{font-size:.72rem;padding:.4rem .8rem;border-radius:999px;cursor:pointer;color:#fff;background:rgba(15,10,30,.55);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-shadow:none;transition:.2s}
+        .act:hover{background:rgba(255,255,255,.3)}
         .act.done{background:#06ffa5;color:#06281c;border-color:#06ffa5;font-weight:700;text-shadow:none}
-        .act[data-act="bm"]{color:#ff6b9d;border-color:rgba(255,107,157,.6);background:rgba(255,107,157,.35)}
-        .act[data-act="bm"]:hover{background:rgba(255,107,157,.55);border-color:#fff}
-        .act[data-act="bm"].done{background:rgba(255,107,157,.75);color:#fff;border-color:#fff;box-shadow:0 0 15px rgba(255,107,157,.5)}
-        .act[data-act="copy"]{color:#00d4ff;border-color:rgba(0,212,255,.6);background:rgba(0,212,255,.35)}
-        .act[data-act="copy"]:hover{background:rgba(0,212,255,.55);border-color:#fff}
+        .act[data-act="bm"]{color:#fff;border-color:rgba(255,107,157,.7);background:rgba(255,107,157,.45)}
+        .act[data-act="bm"]:hover{background:rgba(255,107,157,.65);border-color:#fff}
+        .act[data-act="bm"].done{background:rgba(255,107,157,.85);color:#fff;border-color:#fff;box-shadow:0 0 15px rgba(255,107,157,.5)}
+        .act[data-act="copy"]{color:#fff;border-color:rgba(0,212,255,.7);background:rgba(0,212,255,.45)}
+        .act[data-act="copy"]:hover{background:rgba(0,212,255,.65);border-color:#fff}
 
-        .timestamp-text{font-family:'Inter',sans-serif;color:rgba(255,255,255,.95);text-shadow:0 2px 8px rgba(0,0,0,.9);font-size:.85rem}
+        .timestamp-text{font-family:"Inter",sans-serif;color:rgba(255,255,255,.95);text-shadow:none;font-size:.85rem;background:rgba(15,10,30,.55);padding:.3rem .7rem;border-radius:999px;display:inline-block;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 
-        .scroll-indicator{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);animation:bounce 2.2s infinite;pointer-events:none;opacity:.6;z-index:50;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+        .scroll-indicator{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);animation:bounce 2.2s infinite;pointer-events:none;opacity:.6;z-index:50;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.4)}
         @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-10px)}}
 
-        header.top{position:fixed;top:0;left:0;right:0;z-index:200;padding:.7rem 1rem;display:flex;align-items:center;gap:.6rem}
-        .brand{font-size:1.1rem;background:rgba(0,0,0,.7);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.4);padding:.5rem 1rem;border-radius:999px;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+        header.top{position:fixed;top:0;left:0;right:0;z-index:300;padding:.7rem 1rem;display:flex;align-items:center;gap:.6rem;pointer-events:none}
+        .brand{font-size:1.1rem;background:rgba(10,8,20,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.35);padding:.5rem 1rem;border-radius:999px;text-shadow:0 1px 3px rgba(0,0,0,.5);pointer-events:auto}
         .brand b{color:#ff6b9d}
-        .counter{font-size:.72rem;background:rgba(0,0,0,.7);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.4);padding:.5rem .9rem;border-radius:999px;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+        .counter{font-size:.72rem;background:rgba(10,8,20,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.35);padding:.5rem .9rem;border-radius:999px;text-shadow:0 1px 3px rgba(0,0,0,.5);pointer-events:auto}
         .spacer{flex:1}
-        .iconbtn{width:38px;height:38px;border-radius:999px;display:grid;place-items:center;font-size:1rem;cursor:pointer;background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.4);color:#fff;backdrop-filter:blur(10px);text-shadow:0 1px 4px rgba(0,0,0,.8);transition:all .3s ease}
-        .iconbtn:hover{background:rgba(255,255,255,.2);transform:scale(1.1)}
+        .iconbtn{width:38px;height:38px;border-radius:999px;display:grid;place-items:center;font-size:1rem;cursor:pointer;background:rgba(10,8,20,.55);border:1px solid rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-shadow:0 1px 3px rgba(0,0,0,.5);transition:all .3s ease;pointer-events:auto}
+        .iconbtn:hover{background:rgba(255,255,255,.25);transform:scale(1.1)}
         .spin{width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:inline-block}
         @keyframes sp{to{transform:rotate(360deg)}}
 
@@ -110,13 +105,13 @@
         @keyframes farRipple{0%{transform:translate(-50%,-50%) scale(1);opacity:.3}100%{transform:translate(-50%,-50%) scale(1.8);opacity:0}}
         .mini-dot:hover{transform:scale(2);background:rgba(255,255,255,.9);box-shadow:0 0 15px rgba(255,255,255,.8)}
 
-        .hint{position:fixed;bottom:18px;right:18px;z-index:150;font-size:.7rem;opacity:.7;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+        .hint{position:fixed;bottom:18px;right:18px;z-index:150;font-size:.7rem;opacity:.7;text-shadow:0 1px 2px rgba(0,0,0,.3)}
         .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);z-index:400;background:rgba(0,0,0,.85);border:1px solid rgba(255,255,255,.4);padding:.6rem 1rem;border-radius:999px;font-size:.8rem;opacity:0;transition:.3s;backdrop-filter:blur(10px)}
         .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
         .endmsg{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);z-index:150;font-size:1rem;opacity:.85;background:rgba(0,0,0,.7);padding:.5rem 1rem;border-radius:999px;display:none}
 
         @media (max-width:768px){
-            .card{padding:1rem}
+            .card{padding:3.5rem 1rem 1.5rem}
             .card-image-top img{max-height:170px}
             .title-text{font-size:clamp(1.4rem,6vw,2rem);-webkit-line-clamp:3}
             .ai-summary-text{font-size:.9rem}
@@ -141,15 +136,9 @@
     </header>
 
     <div class="mini-map" id="miniMap">
-        <div class="mini-dot far"></div>
-        <div class="mini-dot far"></div>
-        <div class="mini-dot far"></div>
-        <div class="mini-dot far"></div>
-        <div class="mini-dot active"></div>
-        <div class="mini-dot far"></div>
-        <div class="mini-dot far"></div>
-        <div class="mini-dot far"></div>
-        <div class="mini-dot far"></div>
+        <div class="mini-dot far"></div><div class="mini-dot far"></div><div class="mini-dot far"></div>
+        <div class="mini-dot far"></div><div class="mini-dot active"></div><div class="mini-dot far"></div>
+        <div class="mini-dot far"></div><div class="mini-dot far"></div><div class="mini-dot far"></div>
     </div>
 
     <main>
@@ -292,12 +281,12 @@
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');currentIndex=+e.target.dataset.index||0;updateCounter();updateDots();}}),{threshold:.6});
     function bind(){document.querySelectorAll('.card').forEach(c=>io.observe(c));}
 
-    function updateCounter(){counter.textContent=`${currentIndex+1} / ${totalCount} · всего ${totalCount}`;}
+    function updateCounter(){if(counter)counter.textContent=`${currentIndex+1} / ${totalCount} · всего ${totalCount}`;}
 
     function updateDots(){
         const dots=$$('.mini-dot');const total=totalCount;const cur=currentIndex;
-        const start=Math.max(0,cur-4);const end=Math.min(total-1,cur+4);
-        dots.forEach((dot,i)=>{const pos=start+i;if(pos<0||pos>=total){dot.style.display='none';}else{dot.style.display='block';dot.className='mini-dot';if(pos===cur) dot.classList.add('active');else if(Math.abs(pos-cur)<=2) dot.classList.add('near');else dot.classList.add('far');dot.title=`Новость ${pos+1}`;dot.onclick=()=>{const cards=$$('.card');if(cards[pos]) cards[pos].scrollIntoView({behavior:'smooth',block:'start'});}});
+        const start=Math.max(0,cur-4);
+        dots.forEach((dot,i)=>{const pos=start+i;if(pos<0||pos>=total){dot.style.display='none';}else{dot.style.display='block';dot.className='mini-dot';if(pos===cur)dot.classList.add('active');else if(Math.abs(pos-cur)<=2)dot.classList.add('near');else dot.classList.add('far');dot.title=`Новость ${pos+1}`;dot.onclick=()=>{const cards=$$('.card');if(cards[pos])cards[pos].scrollIntoView({behavior:'smooth',block:'start'});}});
     }
 
     feed.addEventListener('scroll',()=>{const sh=feed.scrollHeight,st=feed.scrollTop,ch=feed.clientHeight;if(st+ch>=sh-ch*2)loadMore();},{passive:true});
@@ -305,15 +294,15 @@
     async function loadMore(){
         if(isLoading)return;isLoading=true;
         try{const r=await fetch(`/api/items?page=${currentPage}`);const items=await r.json();
-            if(!items.length){endMsg.style.display='block';isLoading=false;return;}
+            if(!items.length){if(endMsg)endMsg.style.display='block';isLoading=false;return;}
             const startIdx=totalCount;items.forEach((it,idx)=>{feed.insertAdjacentHTML('beforeend',cardHTML(it,startIdx+idx));totalCount++;});
             currentPage++;bind();updateCounter();updateDots();
         }catch(e){console.error(e);}finally{isLoading=false;}
     }
 
     document.addEventListener('click',e=>{const act=e.target.closest('.act');if(act){const id=+act.dataset.id,a=act.dataset.act;if(a==='copy'){navigator.clipboard?.writeText(act.dataset.url).then(()=>setToast('Ссылка скопирована 🔗')).catch(()=>setToast('Не удалось скопировать'));}if(a==='bm'){bookmarks.has(id)?bookmarks.delete(id):bookmarks.add(id);localStorage.setItem('bm',JSON.stringify([...bookmarks]));act.classList.toggle('done',bookmarks.has(id));act.textContent=bookmarks.has(id)?'★ Закладка':'☆ Закладка';setToast(bookmarks.has(id)?'В закладках ★':'Убрано из закладок');}}});
-    $('#upBtn').addEventListener('click',()=>feed.scrollTo({top:0,behavior:'smooth'}));
-    $('#refreshBtn').addEventListener('click',async()=>{const b=$('#refreshBtn');b.innerHTML='<span class="spin"></span>';b.disabled=true;try{const r=await fetch('/refresh',{method:'POST',headers:{'X-CSRF-TOKEN':$('meta[name=csrf-token]').content}});const d=await r.json();setToast(d.added>0?`Добавлено ${d.added} новых 🆕`:'Новых новостей нет');setTimeout(()=>location.reload(),1500);}catch(e){setToast('Ошибка обновления');}finally{b.innerHTML='⟳';b.disabled=false;}});
+    if($('#upBtn'))$('#upBtn').addEventListener('click',()=>feed.scrollTo({top:0,behavior:'smooth'}));
+    if($('#refreshBtn'))$('#refreshBtn').addEventListener('click',async()=>{const b=$('#refreshBtn');b.innerHTML='<span class="spin"></span>';b.disabled=true;try{const r=await fetch('/refresh',{method:'POST',headers:{'X-CSRF-TOKEN':$('meta[name=csrf-token]').content}});const d=await r.json();setToast(d.added>0?`Добавлено ${d.added} новых 🆕`:'Новых новостей нет');setTimeout(()=>location.reload(),1500);}catch(e){setToast('Ошибка обновления');}finally{b.innerHTML='⟳';b.disabled=false;}});
     document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const h=feed.clientHeight;if(e.key==='ArrowDown'){e.preventDefault();feed.scrollBy({top:h,behavior:'smooth'});}if(e.key==='ArrowUp'){e.preventDefault();feed.scrollBy({top:-h,behavior:'smooth'});}});
     function setToast(t){toast.textContent=t;toast.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove('show'),1800);}
 
