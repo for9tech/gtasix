@@ -257,7 +257,28 @@
             .card-content{transition:none;opacity:1;transform:none}
             .mini-dot{transition:none}
         }
-    </style>
+    
+.card-bg-img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:.28;
+    z-index:1;
+    filter:saturate(1.3) contrast(1.1);
+    pointer-events:none;
+}
+.card:has(.card-bg-img)::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,.4) 100%);
+    z-index:2;
+    pointer-events:none;
+}
+.card-content{z-index:10 !important;position:relative;}
+</style>
 </head>
 <body>
     <header class="top">
@@ -296,8 +317,11 @@
                             <span class="source-badge px-6 py-3 rounded-full text-sm">{{ $item->source }}</span>
                             @if($item->is_trending)<span class="trending-badge px-6 py-3 rounded-full text-sm">🔥 HOT</span>@endif
                         </div>
-                        <h2 class="title-text font-black">{{ $item->title }}</h2>
-                        @if($item->image_url)<div class="mb-6 rounded-2xl overflow-hidden shadow-2xl border-2 border-white/30"><img src="{{ $item->image_url }}" alt="{{ $item->title }}" class="w-full h-64 object-cover" loading="lazy"></div>@endif@if($item->image_url)<div class="mb-8 rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20 bg-black/30"><img src="{{ $item->image_url }}" alt="{{ $item->title }}" class="w-full h-72 object-cover" loading="lazy" onerror="this.parentElement.style.display='none'"></div>@endif<div class="ai-summary-box rounded-2xl p-8 mb-10">
+                        <h2 class="title-text font-black text-3xl">{{ $item->title }}</h2>
+                        @if($item->image_url)
+<img src="{{ $item->image_url }}" alt="" class="card-bg-img" loading="lazy" onerror="this.remove()">
+@endif
+<div class="ai-summary-box rounded-2xl p-6 mb-6">
                             <p class="text-xs font-bold mb-3 uppercase tracking-wider ai-summary-label">ИИ-Анализ</p>
                             <p class="leading-relaxed font-semibold ai-summary-text">{{ $item->ai_summary }}</p>
                         </div>
@@ -399,7 +423,7 @@
                     ${it.is_trending?'<span class="trending-badge px-6 py-3 rounded-full text-sm">🔥 HOT</span>':''}
                 </div>
                 <h2 class="title-text font-black">${esc(it.title)}</h2>
-                @if($item->image_url)<div class="mb-6 rounded-2xl overflow-hidden shadow-2xl border-2 border-white/30"><img src="{{ $item->image_url }}" alt="{{ $item->title }}" class="w-full h-64 object-cover" loading="lazy"></div>@endif@if($item->image_url)<div class="mb-8 rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20 bg-black/30"><img src="{{ $item->image_url }}" alt="{{ $item->title }}" class="w-full h-72 object-cover" loading="lazy" onerror="this.parentElement.style.display='none'"></div>@endif<div class="ai-summary-box rounded-2xl p-8 mb-10">
+                <div class="ai-summary-box rounded-2xl p-8 mb-10">
                     <p class="text-xs font-bold mb-3 uppercase tracking-wider ai-summary-label">ИИ-Анализ</p>
                     <p class="leading-relaxed font-semibold ai-summary-text">${esc(it.ai_summary)}</p>
                 </div>
