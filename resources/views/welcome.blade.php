@@ -111,13 +111,13 @@
         .act:hover{background:rgba(255,255,255,.32)}
         .act.done{background:#06ffa5;color:#06281c;border-color:#06ffa5;font-weight:700;text-shadow:none}
 /* Закладка — розовая */
-.act[data-act="bm"]{color:#ff6b9d;border-color:rgba(255,107,157,.5);background:rgba(15,10,30,.55)}
-.act[data-act="bm"]:hover{background:rgba(255,107,157,.25);border-color:#ff6b9d;color:#fff}
-.act[data-act="bm"].done{background:#ff6b9d;color:#fff;border-color:#ff6b9d;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.act[data-act="bm"]{color:#fff;border-color:rgba(255,107,157,.6);background:rgba(255,107,157,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.act[data-act="bm"]:hover{background:rgba(255,107,157,.55);border-color:#fff;transform:translateY(-1px)}
+.act[data-act="bm"].done{background:rgba(255,107,157,.75);color:#fff;border-color:#fff;box-shadow:0 0 15px rgba(255,107,157,.5)}
 
 /* Ссылка — голубая */
-.act[data-act="copy"]{color:#00d4ff;border-color:rgba(0,212,255,.5);background:rgba(15,10,30,.55)}
-.act[data-act="copy"]:hover{background:rgba(0,212,255,.25);border-color:#00d4ff;color:#fff}
+.act[data-act="copy"]{color:#fff;border-color:rgba(0,212,255,.6);background:rgba(0,212,255,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.act[data-act="copy"]:hover{background:rgba(0,212,255,.55);border-color:#fff;transform:translateY(-1px)}
 
 
         .timestamp-text{font-family:'Inter',sans-serif;color:rgba(255,255,255,.9);text-shadow:0 1px 4px rgba(0,0,0,.55)}
