@@ -147,7 +147,7 @@
     width:10px;height:10px;border-radius:50%;
     background:rgba(255,255,255,.3);
     border:1px solid rgba(255,255,255,.4);
-    transition:all .4s cubic-bezier(.68,-.55,.265,1.55);
+    transition:all .8s cubic-bezier(.34,1.56,.64,1);
     cursor:pointer;
     position:relative;
 }
@@ -423,7 +423,7 @@
             updateCounter();
             updateDots();
         }
-    }),{threshold:.6});
+    }),{threshold:.3});
 
     function bind(){document.querySelectorAll('.card').forEach(c=>io.observe(c));}
 
