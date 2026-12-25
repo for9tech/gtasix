@@ -80,7 +80,7 @@
             transform:translateY(0) scale(1);
         }
 
-        .source-badge{background:rgba(255,255,255,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+        .source-badge{background:rgba(15,10,30,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
             border:2px solid rgba(255,255,255,.6);font-family:'Bebas Neue','Oswald',sans-serif;letter-spacing:2px;
             text-transform:uppercase;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5);box-shadow:0 4px 12px rgba(0,0,0,.2)}
         .trending-badge{background:rgba(255,0,110,.5);backdrop-filter:blur(12px);border:2px solid rgba(255,255,255,.7);
@@ -93,14 +93,14 @@
             -webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis;max-height:9em;margin-bottom:2rem;
             word-break:break-word;overflow-wrap:break-word}
 
-        .ai-summary-box{background:rgba(255,255,255,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+        .ai-summary-box{background:rgba(15,10,30,.65);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
             border:2px solid rgba(255,255,255,.45);box-shadow:0 8px 32px rgba(0,0,0,.25)}
         .ai-summary-label{font-family:'Bebas Neue','Oswald',sans-serif;color:rgba(255,255,255,.95);
             text-shadow:0 1px 4px rgba(0,0,0,.5);letter-spacing:2px}
         .ai-summary-text{font-family:'Inter',sans-serif;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.55);
             font-size:1.125rem;line-height:1.7}
 
-        .action-button{background:rgba(255,255,255,.3);backdrop-filter:blur(14px);border:2px solid rgba(255,255,255,.7);
+        .action-button{background:rgba(15,10,30,.6);backdrop-filter:blur(14px);border:2px solid rgba(255,255,255,.7);
             font-family:'Bebas Neue','Oswald',sans-serif;letter-spacing:4px;transition:all .3s ease;
             box-shadow:0 4px 20px rgba(0,0,0,.25);color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5)}
         .action-button:hover{background:rgba(255,255,255,.5);border-color:#fff;transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,.35)}
@@ -110,6 +110,15 @@
             text-shadow:0 1px 3px rgba(0,0,0,.5);transition:.2s}
         .act:hover{background:rgba(255,255,255,.32)}
         .act.done{background:#06ffa5;color:#06281c;border-color:#06ffa5;font-weight:700;text-shadow:none}
+/* Закладка — розовая */
+.act[data-act="bm"]{color:#ff6b9d;border-color:rgba(255,107,157,.5);background:rgba(15,10,30,.55)}
+.act[data-act="bm"]:hover{background:rgba(255,107,157,.25);border-color:#ff6b9d;color:#fff}
+.act[data-act="bm"].done{background:#ff6b9d;color:#fff;border-color:#ff6b9d;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+
+/* Ссылка — голубая */
+.act[data-act="copy"]{color:#00d4ff;border-color:rgba(0,212,255,.5);background:rgba(15,10,30,.55)}
+.act[data-act="copy"]:hover{background:rgba(0,212,255,.25);border-color:#00d4ff;color:#fff}
+
 
         .timestamp-text{font-family:'Inter',sans-serif;color:rgba(255,255,255,.9);text-shadow:0 1px 4px rgba(0,0,0,.55)}
 
@@ -118,10 +127,10 @@
         @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-10px)}}
 
         header.top{position:fixed;top:0;left:0;right:0;z-index:200;padding:.7rem 1rem;display:flex;align-items:center;gap:.6rem}
-        .brand{font-size:1.1rem;background:rgba(10,8,20,.5);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.35);
+        .brand{font-size:1.1rem;background:rgba(15,10,30,.65);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.35);
             padding:.5rem 1rem;border-radius:999px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
         .brand b{color:#ff6b9d}
-        .counter{font-size:.72rem;background:rgba(10,8,20,.5);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.35);
+        .counter{font-size:.72rem;background:rgba(15,10,30,.65);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.35);
             padding:.5rem .9rem;border-radius:999px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
         .spacer{flex:1}
         .iconbtn{width:38px;height:38px;border-radius:999px;display:grid;place-items:center;font-size:1rem;cursor:pointer;
