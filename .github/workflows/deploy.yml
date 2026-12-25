@@ -22,9 +22,9 @@ jobs:
     - name: Clear Laravel cache
       run: |
         cd /home/student/myapp
-        sudo docker compose exec app php artisan config:clear
-        sudo docker compose exec app php artisan cache:clear
-        sudo docker compose exec app php artisan view:clear
+        sudo docker compose exec -T app php artisan config:clear || true
+        sudo docker compose exec -T app php artisan cache:clear || true
+        sudo docker compose exec -T app php artisan view:clear || true
         
     - name: Verify deployment
       run: |
