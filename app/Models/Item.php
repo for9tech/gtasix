@@ -15,7 +15,6 @@ class Item extends Model
         'original_link',
         'ai_summary',
         'image_url',
-        'image_prompt',
         'is_trending',
     ];
 

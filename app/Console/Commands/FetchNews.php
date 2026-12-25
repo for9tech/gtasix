@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 class FetchNews extends Command
 {
     protected $signature = 'aggregate:fetch';
-    protected $description = 'Сбор ИИ-новостей с AI (текст + картинки)';
+    protected $description = 'Сбор ИИ-новостей: текст + оригинальные картинки';
 
     private HuggingFaceService $ai;
 
@@ -23,7 +23,7 @@ class FetchNews extends Command
 
     public function handle()
     {
-        $this->info('🚀 Сбор ИИ-новостей с AI (текст + картинки)...');
+        $this->info('🚀 Сбор ИИ-новостей (текст + картинки)...');
         
         $stats = ['total' => 0, 'added' => 0, 'skipped' => 0, 'not_ai' => 0, 'errors' => 0];
 
@@ -79,6 +79,7 @@ class FetchNews extends Command
 
             $this->info("  → " . Str::limit($title, 60));
 
+            // 1. AI-анализ текста
             $result = $this->ai->processNews($title, $desc, 'Habr');
             $stats['total']++;
 
@@ -89,21 +90,27 @@ class FetchNews extends Command
                 continue;
             }
 
+            // 2. Ищем картинку: сначала в RSS, потом на странице
+            $imageUrl = $this->ai->extractImageFromRss($it);
+            if (!$imageUrl) {
+                $this->info("    🔍 Ищем og:image на странице...");
+                $imageUrl = $this->ai->extractOgImage($link);
+            }
+
             Item::create([
                 'source' => 'Habr',
                 'title' => $title,
                 'original_link' => $link,
                 'ai_summary' => $result['summary'],
-                'image_url' => $result['image_url'],
-                'image_prompt' => $result['image_prompt'] ?? '',
+                'image_url' => $imageUrl,
                 'is_trending' => rand(0, 10) > 7,
             ]);
 
             $this->info("  ✓ " . Str::limit($result['summary'], 80));
-            $this->info("    🖼 " . $result['image_url']);
+            $this->info("    🖼 " . ($imageUrl ?? 'нет картинки'));
             $stats['added']++;
             $count++;
-            sleep(3); // Задержка чтобы не спамить API
+            sleep(2);
         }
     }
 
@@ -135,19 +142,28 @@ class FetchNews extends Command
                     continue;
                 }
 
+                // GitHub: берём картинку из тела релиза или og:image
+                $imageUrl = null;
+                if (preg_match('/!\[.*?\]\((https?:\/\/[^)]+\.(jpg|jpeg|png|webp))\)/i', $rel['body'] ?? '', $m)) {
+                    $imageUrl = $m[1];
+                }
+                if (!$imageUrl) {
+                    $imageUrl = $this->ai->extractOgImage($link);
+                }
+
                 Item::create([
                     'source' => 'GitHub',
                     'title' => "{$repo}: {$name}",
                     'original_link' => $link,
                     'ai_summary' => $result['summary'],
-                    'image_url' => $result['image_url'],
-                    'image_prompt' => $result['image_prompt'] ?? '',
+                    'image_url' => $imageUrl,
                     'is_trending' => rand(0, 10) > 7,
                 ]);
 
                 $this->info("  ✓ " . Str::limit($result['summary'], 80));
+                $this->info("    🖼 " . ($imageUrl ?? 'нет картинки'));
                 $stats['added']++;
-                sleep(3);
+                sleep(2);
             }
         }
     }

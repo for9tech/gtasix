@@ -297,7 +297,7 @@
                             @if($item->is_trending)<span class="trending-badge px-6 py-3 rounded-full text-sm">🔥 HOT</span>@endif
                         </div>
                         <h2 class="title-text font-black">{{ $item->title }}</h2>
-                        @if($item->image_url)<div class="mb-6 rounded-2xl overflow-hidden shadow-2xl border-2 border-white/30"><img src="{{ $item->image_url }}" alt="{{ $item->title }}" class="w-full h-64 object-cover" loading="lazy"></div>@endif<div class="ai-summary-box rounded-2xl p-8 mb-10">
+                        @if($item->image_url)<div class="mb-6 rounded-2xl overflow-hidden shadow-2xl border-2 border-white/30"><img src="{{ $item->image_url }}" alt="{{ $item->title }}" class="w-full h-64 object-cover" loading="lazy"></div>@endif@if($item->image_url)<div class="mb-8 rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20 bg-black/30"><img src="{{ $item->image_url }}" alt="{{ $item->title }}" class="w-full h-72 object-cover" loading="lazy" onerror="this.parentElement.style.display='none'"></div>@endif<div class="ai-summary-box rounded-2xl p-8 mb-10">
                             <p class="text-xs font-bold mb-3 uppercase tracking-wider ai-summary-label">ИИ-Анализ</p>
                             <p class="leading-relaxed font-semibold ai-summary-text">{{ $item->ai_summary }}</p>
                         </div>
@@ -399,7 +399,7 @@
                     ${it.is_trending?'<span class="trending-badge px-6 py-3 rounded-full text-sm">🔥 HOT</span>':''}
                 </div>
                 <h2 class="title-text font-black">${esc(it.title)}</h2>
-                @if($item->image_url)<div class="mb-6 rounded-2xl overflow-hidden shadow-2xl border-2 border-white/30"><img src="{{ $item->image_url }}" alt="{{ $item->title }}" class="w-full h-64 object-cover" loading="lazy"></div>@endif<div class="ai-summary-box rounded-2xl p-8 mb-10">
+                @if($item->image_url)<div class="mb-6 rounded-2xl overflow-hidden shadow-2xl border-2 border-white/30"><img src="{{ $item->image_url }}" alt="{{ $item->title }}" class="w-full h-64 object-cover" loading="lazy"></div>@endif@if($item->image_url)<div class="mb-8 rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20 bg-black/30"><img src="{{ $item->image_url }}" alt="{{ $item->title }}" class="w-full h-72 object-cover" loading="lazy" onerror="this.parentElement.style.display='none'"></div>@endif<div class="ai-summary-box rounded-2xl p-8 mb-10">
                     <p class="text-xs font-bold mb-3 uppercase tracking-wider ai-summary-label">ИИ-Анализ</p>
                     <p class="leading-relaxed font-semibold ai-summary-text">${esc(it.ai_summary)}</p>
                 </div>
