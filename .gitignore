@@ -1,0 +1,40 @@
+# Laravel
+.env
+.env.local
+.env.production
+.env.backup
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+
+# Composer
+/vendor/
+
+# Node
+/node_modules/
+npm-debug.log
+yarn-error.log
+
+# IDE
+/.idea/
+/.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Storage logs (не коммитим логи)
+/storage/logs/*
+!/storage/logs/.gitignore
+
+# Cache
+/bootstrap/cache/*
+!/bootstrap/cache/.gitignore
+
+# Docker volumes
+/.docker/
