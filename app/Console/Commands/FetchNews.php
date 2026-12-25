@@ -1,126 +1,154 @@
 <?php
+
 namespace App\Console\Commands;
+
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Http;
 use App\Models\Item;
+use App\Services\HuggingFaceService;
 use Illuminate\Support\Str;
 
-class FetchNews extends Command {
+class FetchNews extends Command
+{
     protected $signature = 'aggregate:fetch';
-    protected $description = 'Сбор ИИ-новостей (Habr, DTF, VC, GitHub, Arxiv)';
+    protected $description = 'Сбор ИИ-новостей с AI (текст + картинки)';
 
-    // Чистим HTML и режем по границе предложения, а не на полуслове
-    private function clean(string $html, int $max = 280): string {
-        $text = trim(preg_replace('/\s+/u', ' ', strip_tags($html)));
-        if ($text === '') return '';
-        if (mb_strlen($text) <= $max) return $text;
-        $cut = mb_substr($text, 0, $max);
-        $pos = max(strrpos($cut, '.'), strrpos($cut, '!'), strrpos($cut, '?'));
-        return $pos !== false ? mb_substr($cut, 0, $pos + 1) : rtrim($cut) . '…';
+    private HuggingFaceService $ai;
+
+    public function __construct(HuggingFaceService $ai)
+    {
+        parent::__construct();
+        $this->ai = $ai;
     }
 
-    public function handle() {
-        $this->info('🚀 Сбор ИИ-инфоповодов...');
-        $this->fetchHabr();
-        $this->fetchDtf();
-        $this->fetchVc();
-        $this->fetchGitHubAI();
-        $this->fetchArxiv();
+    public function handle()
+    {
+        $this->info('🚀 Сбор ИИ-новостей с AI (текст + картинки)...');
+        
+        $stats = ['total' => 0, 'added' => 0, 'skipped' => 0, 'not_ai' => 0, 'errors' => 0];
+
+        $this->info('📰 Habr...');
+        $this->fetchHabr($stats);
+
+        $this->info('📦 GitHub AI...');
+        $this->fetchGitHub($stats);
+
+        $this->newLine();
+        $this->info('📊 Статистика:');
+        $this->table(
+            ['Метрика', 'Значение'],
+            [
+                ['Всего обработано', $stats['total']],
+                ['Добавлено', $stats['added']],
+                ['Пропущено (дубликаты)', $stats['skipped']],
+                ['Отфильтровано (не ИИ)', $stats['not_ai']],
+                ['Ошибки', $stats['errors']],
+            ]
+        );
         $this->info('✅ Готово.');
     }
 
-    private function fetchHabr() {
-        $this->info('📰 Habr...');
-        $r = Http::get('https://habr.com/ru/rss/hub/artificial_intelligence/?fl=ru');
-        if (!$r->successful()) return;
-        $xml = simplexml_load_string($r->body());
-        foreach ($xml->channel->item as $it) {
-            $link = (string)$it->link;
-            if (Item::where('original_link',$link)->exists()) continue;
-            $title = (string)$it->title;
-            $desc = $this->clean((string)$it->description);
-            Item::create([
-                'source'=>'Habr','title'=>$title,'original_link'=>$link,
-                'ai_summary'=> $desc ?: 'Практическая статья об ИИ с примерами и кодом.',
-                'is_trending'=>rand(0,10)>7,
-            ]);
+    private function fetchHabr(array &$stats)
+    {
+        $r = Http::timeout(10)->get('https://habr.com/ru/rss/hub/artificial_intelligence/?fl=ru');
+        if (!$r->successful()) {
+            $this->error("  ❌ Ошибка: {$r->status()}");
+            $stats['errors']++;
+            return;
         }
-    }
 
-    private function fetchDtf() {
-        $this->info('🎮 DTF...');
-        $r = Http::get('https://dtf.ru/rss');
-        if (!$r->successful()) return;
-        $xml = simplexml_load_string($r->body());
-        $kw = ['нейросет','ии ','gpt','ai ','искусственн','machine learning','deep learning','llm','диффуз'];
-        foreach ($xml->channel->item as $it) {
-            $link=(string)$it->link; $title=(string)$it->title; $desc=$this->clean((string)$it->description);
-            $hay = mb_strtolower($title.' '.$desc);
-            $hit=false; foreach($kw as $k){ if(str_contains($hay,$k)){$hit=true;break;} }
-            if(!$hit) continue; // жёсткий фильтр: только про ИИ
-            if(Item::where('original_link',$link)->exists()) continue;
-            Item::create([
-                'source'=>'DTF','title'=>$title,'original_link'=>$link,
-                'ai_summary'=> $desc ?: 'Обсуждение ИИ на DTF.', 'is_trending'=>rand(0,10)>6,
-            ]);
+        $xml = @simplexml_load_string($r->body());
+        if (!$xml) {
+            $this->error('  ❌ Ошибка парсинга XML');
+            $stats['errors']++;
+            return;
         }
-    }
 
-    private function fetchVc() {
-        $this->info('💼 VC.ru...');
-        $r = Http::get('https://vc.ru/rss');
-        if (!$r->successful()) return;
-        $xml = simplexml_load_string($r->body());
-        $kw = ['нейросет','ии ','gpt','ai ','искусственн','machine learning','llm','ии-'];
+        $count = 0;
         foreach ($xml->channel->item as $it) {
-            $link=(string)$it->link; $title=(string)$it->title; $desc=$this->clean((string)$it->description);
-            $hay=mb_strtolower($title.' '.$desc); $hit=false;
-            foreach($kw as $k){ if(str_contains($hay,$k)){$hit=true;break;} }
-            if(!$hit) continue;
-            if(Item::where('original_link',$link)->exists()) continue;
-            Item::create([
-                'source'=>'VC.ru','title'=>$title,'original_link'=>$link,
-                'ai_summary'=> $desc ?: 'Бизнес-новость про ИИ.', 'is_trending'=>rand(0,10)>7,
-            ]);
-        }
-    }
+            if ($count >= 5) break;
 
-    private function fetchGitHubAI() {
-        $this->info('📦 GitHub AI...');
-        $repos = ['ollama/ollama','langchain-ai/langchain','huggingface/transformers','openai/whisper','Stability-AI/stablediffusion','microsoft/DeepSpeed','pytorch/pytorch','tensorflow/tensorflow'];
-        foreach ($repos as $repo) {
-            $r = Http::get("https://api.github.com/repos/{$repo}/releases?per_page=3");
-            if (!$r->successful()) continue;
-            foreach ($r->json() as $rel) {
-                $link=$rel['html_url'] ?? ''; if(!$link) continue;
-                if(Item::where('original_link',$link)->exists()) continue;
-                // РЕАЛЬНЫЙ changelog из тела релиза, а не шаблон
-                $body = $this->clean($rel['body'] ?? '');
-                $name = $rel['name'] ?? $rel['tag_name'] ?? 'релиз';
-                $summary = $body
-                    ? "🔧 {$repo} → {$name}. Из changelog: " . $body
-                    : "🔧 {$repo} выпустил {$name}.";
-                Item::create([
-                    'source'=>'GitHub','title'=>"{$repo}: {$name}",'original_link'=>$link,
-                    'ai_summary'=>$summary,'is_trending'=>rand(0,10)>7,
-                ]);
+            $link = (string) $it->link;
+            if (Item::where('original_link', $link)->exists()) {
+                $stats['skipped']++;
+                continue;
             }
+
+            $title = (string) $it->title;
+            $desc = strip_tags((string) ($it->description ?? ''));
+
+            $this->info("  → " . Str::limit($title, 60));
+
+            $result = $this->ai->processNews($title, $desc, 'Habr');
+            $stats['total']++;
+
+            if (!$result['is_ai']) {
+                $this->warn("  ✗ Не ИИ");
+                $stats['not_ai']++;
+                $count++;
+                continue;
+            }
+
+            Item::create([
+                'source' => 'Habr',
+                'title' => $title,
+                'original_link' => $link,
+                'ai_summary' => $result['summary'],
+                'image_url' => $result['image_url'],
+                'image_prompt' => $result['image_prompt'] ?? '',
+                'is_trending' => rand(0, 10) > 7,
+            ]);
+
+            $this->info("  ✓ " . Str::limit($result['summary'], 80));
+            $this->info("    🖼 " . $result['image_url']);
+            $stats['added']++;
+            $count++;
+            sleep(3); // Задержка чтобы не спамить API
         }
     }
 
-    private function fetchArxiv() {
-        $this->info('🔬 Arxiv...');
-        $r = Http::get('http://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=12');
-        if (!$r->successful()) return;
-        $xml = simplexml_load_string($r->body());
-        foreach ($xml->entry as $e) {
-            $link=(string)$e->id; if(Item::where('original_link',$link)->exists()) continue;
-            $title=trim(preg_replace('/\s+/u',' ',(string)$e->title));
-            $abs=$this->clean((string)$e->summary, 260);
-            Item::create([
-                'source'=>'Arxiv','title'=>$title,'original_link'=>$link,
-                'ai_summary'=> $abs ?: 'Свежая научная работа по ИИ.', 'is_trending'=>rand(0,10)>8,
-            ]);
+    private function fetchGitHub(array &$stats)
+    {
+        $repos = ['ollama/ollama', 'langchain-ai/langchain', 'huggingface/transformers'];
+
+        foreach ($repos as $repo) {
+            $r = Http::timeout(10)->get("https://api.github.com/repos/{$repo}/releases?per_page=2");
+            if (!$r->successful()) continue;
+
+            foreach ($r->json() as $rel) {
+                $link = $rel['html_url'] ?? '';
+                if (!$link || Item::where('original_link', $link)->exists()) {
+                    $stats['skipped']++;
+                    continue;
+                }
+
+                $name = $rel['name'] ?? $rel['tag_name'] ?? 'релиз';
+                $body = strip_tags($rel['body'] ?? '');
+
+                $this->info("  → {$repo}: {$name}");
+
+                $result = $this->ai->processNews("{$repo}: {$name}", $body, 'GitHub');
+                $stats['total']++;
+
+                if (!$result['is_ai']) {
+                    $stats['not_ai']++;
+                    continue;
+                }
+
+                Item::create([
+                    'source' => 'GitHub',
+                    'title' => "{$repo}: {$name}",
+                    'original_link' => $link,
+                    'ai_summary' => $result['summary'],
+                    'image_url' => $result['image_url'],
+                    'image_prompt' => $result['image_prompt'] ?? '',
+                    'is_trending' => rand(0, 10) > 7,
+                ]);
+
+                $this->info("  ✓ " . Str::limit($result['summary'], 80));
+                $stats['added']++;
+                sleep(3);
+            }
         }
     }
 }
